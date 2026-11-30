@@ -1,0 +1,13 @@
+{
+  "name": "dsn-plugin-dadata",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --input-type=module -e \"import plugin from './src/plugin.js'; console.log(plugin.manifest)\""
+  },
+  "dependencies": {
+    "@dsnewline/core": "file:../../../dsn-core"
+  },
+  "exports": "./src/plugin.js"
+}
