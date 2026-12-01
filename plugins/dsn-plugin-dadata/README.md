@@ -1,26 +1,12 @@
 # DSN DaData
 
-Серверный плагин для подсказок адресов, организаций, банков, ФИО и email через DaData.
+Плагин добавляет в приложение DSNewLine операции подсказок и поиска DaData: адреса, компании, банки, имена и email. Пользователи устанавливают его через DSN CLI или CMS, когда опубликованная версия доступна в каталоге.
 
-## Установка
-
-Выберите плагин в мастере `dsn setup` либо установите опубликованную версию кнопкой «Установить» в разделе «Маркетплейс» админки. Установка доступна, когда приложение запущено через `dsn setup` или `dsn serve`: сервер сам скачает пакет, перезапустит API и подтвердит запуск Health Check.
-
-CLI-команды доступны как запасной вариант:
-
-```sh
-dsn plugin install dadata
-dsn plugin configure dadata
-dsn plugin enable dadata
-```
-
-Для разработки используйте `dsn plugin install dadata --libs <workspace>`, где в `<workspace>` находится checkout `dsn-plugins`. Локальная установка не проверяется подписью npm registry.
-
-Плагин требует включённые PostgreSQL и Plugin Storage API. После установки можно задать `DADATA_API_KEY` в форме настроек плагина в админке. Значение хранится в Plugin Storage и никогда не возвращается клиенту. Команда `dsn plugin configure dadata` остаётся доступной из CLI.
+Разработчикам для изменений понадобятся совместимые версии DSN Core, Protocol, API и SDK. Если доступа к библиотекам нет, запросите его у команды DSNewLine. Первый плагин и его lifecycle описаны в [руководстве разработчика](../../docs/CREATE-FIRST-PLUGIN.md).
 
 ## Операции
 
-Все операции требуют авторизованную сессию и отдельное permission:
+Каждая операция требует авторизованную сессию и отдельное разрешение:
 
 - `dadata.address.suggest` — `{ "query": "Москва", "count": 5 }`
 - `dadata.company.suggest` — `{ "query": "Сбербанк", "count": 5 }`
@@ -30,13 +16,13 @@ dsn plugin enable dadata
 - `dadata.company.find` — `{ "inn": "7707083893" }`
 - `dadata.bank.find` — `{ "bic": "044525225" }`
 
-Пример вызова из JavaScript/TypeScript:
+Клиент вызывает операцию через DSN SDK:
 
 ```ts
-const suggestions = await dsn.call('dadata.address.suggest', {
-  query: 'Москва',
+const suggestions = await dsn.call("dadata.address.suggest", {
+  query: "Москва",
   count: 5,
 });
 ```
 
-Ограничения и политика ошибок DaData описаны в `src/services/dadata.service.js`. Плагин выполняется внутри процесса приложения, а не в OS-level sandbox; устанавливайте только доверенные пакеты.
+Ключ DaData хранится на сервере и не передаётся клиенту. Плагин выполняется в процессе API, а не в изолированной среде. Подробности сетевых запросов и обработки ошибок находятся в исходниках `src/services/`.
