@@ -1,13 +1,19 @@
 {
   "name": "dsn-plugin-dadata",
   "version": "0.1.0",
-  "private": true,
+  "private": false,
   "type": "module",
   "scripts": {
-    "dev": "node --input-type=module -e \"import plugin from './src/plugin.js'; console.log(plugin.manifest)\""
+    "dev": "node --input-type=module -e \"import plugin from './src/plugin.js'; console.log(plugin.manifest)\"",
+    "test": "node --test ../../tests/dadata.service.test.js"
   },
-  "dependencies": {
-    "@dsnewline/core": "file:../../../dsn-core"
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@dsnewline/core": "^0.1.0",
+    "@dsnewline/protocol": "^0.1.0"
   },
   "exports": "./src/plugin.js"
 }

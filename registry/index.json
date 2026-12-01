@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "key": "dadata",
+      "id": "app.dsn-plugin-dadata",
+      "name": "DSN DaData",
+      "description": "Подсказки и поиск адресов, организаций, банков, ФИО и email через DaData.",
+      "category": "integrations",
+      "version": "0.1.0",
+      "packageName": "dsn-plugin-dadata",
+      "sourcePath": "plugins/dsn-plugin-dadata",
+      "repository": "https://github.com/Dsnewline/dsn-plugins",
+      "visibility": "public",
+      "status": "development",
+      "pricing": {
+        "model": "free"
+      },
+      "license": "MIT",
+      "compatibility": {
+        "pluginApi": 1,
+        "core": "^0.1.0",
+        "api": "^0.1.0"
+      },
+      "dependencies": [],
+      "permissions": {
+        "network": [
+          "suggestions.dadata.ru"
+        ],
+        "secrets": [
+          "DADATA_API_KEY"
+        ],
+        "operations": [
+          "dadata.address.suggest",
+          "dadata.company.suggest",
+          "dadata.bank.suggest",
+          "dadata.name.suggest",
+          "dadata.email.suggest",
+          "dadata.company.find",
+          "dadata.bank.find"
+        ]
+      },
+      "configuration": [
+        {
+          "key": "DADATA_API_KEY",
+          "label": "API-ключ DaData",
+          "type": "secret",
+          "required": true
+        }
+      ],
+      "verification": {
+        "checksum": "npm-integrity",
+        "signature": "npm-registry"
+      }
+    }
+  ]
+}
