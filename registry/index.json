@@ -20,9 +20,11 @@
       "compatibility": {
         "pluginApi": 1,
         "core": "^0.1.0",
-        "api": "^0.1.0"
+        "protocol": "^0.1.0",
+        "api": "^0.1.0",
+        "sdk": "^0.1.0"
       },
-      "dependencies": [],
+      "dependencies": {},
       "permissions": {
         "network": [
           "suggestions.dadata.ru"

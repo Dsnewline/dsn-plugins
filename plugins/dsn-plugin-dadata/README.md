@@ -4,16 +4,19 @@
 
 ## Установка
 
-Выберите плагин в мастере `dsn setup` либо установите его в существующий DSN-проект после публикации версии в каталоге:
+Выберите плагин в мастере `dsn setup` либо установите опубликованную версию кнопкой «Установить» в разделе «Маркетплейс» админки. Установка доступна, когда приложение запущено через `dsn setup` или `dsn serve`: сервер сам скачает пакет, перезапустит API и подтвердит запуск Health Check.
+
+CLI-команды доступны как запасной вариант:
 
 ```sh
 dsn plugin install dadata
+dsn plugin configure dadata
 dsn plugin enable dadata
 ```
 
 Для разработки используйте `dsn plugin install dadata --libs <workspace>`, где в `<workspace>` находится checkout `dsn-plugins`. Локальная установка не проверяется подписью npm registry.
 
-Плагин требует включённые PostgreSQL и Plugin Storage API. Перед запросами сохраните `DADATA_API_KEY` через защищённую настройку установщика. Ключ хранится на сервере в Plugin Storage, зашифрованном `PLUGIN_MASTER_KEY`; клиентский SDK не получает его.
+Плагин требует включённые PostgreSQL и Plugin Storage API. После установки можно задать `DADATA_API_KEY` в форме настроек плагина в админке. Значение хранится в Plugin Storage и никогда не возвращается клиенту. Команда `dsn plugin configure dadata` остаётся доступной из CLI.
 
 ## Операции
 

@@ -13,7 +13,7 @@ test('catalog entries have unique IDs, keys and valid compatibility metadata', (
     assert.match(plugin.version, /^\d+\.\d+\.\d+$/);
     assert.match(plugin.packageName, /^(@dsnewline\/)?[a-z0-9-]+$/);
     assert.equal(plugin.compatibility.pluginApi, 1);
-    assert.ok(Array.isArray(plugin.dependencies));
+    assert.ok(plugin.dependencies && typeof plugin.dependencies === 'object');
     assert.ok(plugin.verification.checksum);
     assert.ok(plugin.verification.signature);
     assert.equal(ids.has(plugin.id), false);

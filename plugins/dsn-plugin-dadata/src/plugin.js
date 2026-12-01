@@ -87,11 +87,17 @@ export function createOperations(services) {
     throw new Error("DSN API plugin services are required");
   }
 
-  const secrets = services.createSecrets(
-    DADATA_PLUGIN_ID,
-    "local-development",
-    ["DADATA_API_KEY"],
-  );
+  function secretsFor(context) {
+    const scopeId = context.session?.tenantId;
+    if (typeof scopeId !== "string" || !scopeId) {
+      throw new ProtocolError("UNAUTHORIZED");
+    }
+    return services.createSecrets(
+      DADATA_PLUGIN_ID,
+      scopeId,
+      ["DADATA_API_KEY"],
+    );
+  }
 
   const operations = operationDefinitions.map(([name, method]) => ({
     name,
@@ -100,9 +106,9 @@ export function createOperations(services) {
       permission: `plugins.dadata.${name.slice("dadata.".length)}`,
       resource: "application",
     },
-    async handler({ request }) {
+    async handler({ request, context }) {
       const [query, count] = suggestionInput(request.payload);
-      const service = await createDadataService(secrets);
+      const service = await createDadataService(secretsFor(context));
       return service[method](query, count);
     },
   }));
@@ -111,18 +117,18 @@ export function createOperations(services) {
     {
       name: "dadata.company.find",
       policy: { access: "protected", permission: "plugins.dadata.company.find", resource: "application" },
-      async handler({ request }) {
+      async handler({ request, context }) {
         const inn = findInput(request.payload, "inn", /^(\d{10}|\d{12})$/);
-        const service = await createDadataService(secrets);
+        const service = await createDadataService(secretsFor(context));
         return service.findCompany(inn);
       },
     },
     {
       name: "dadata.bank.find",
       policy: { access: "protected", permission: "plugins.dadata.bank.find", resource: "application" },
-      async handler({ request }) {
+      async handler({ request, context }) {
         const bic = findInput(request.payload, "bic", /^\d{9}$/);
-        const service = await createDadataService(secrets);
+        const service = await createDadataService(secretsFor(context));
         return service.findBank(bic);
       },
     },
